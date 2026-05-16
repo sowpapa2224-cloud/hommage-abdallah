@@ -1,0 +1,1109 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ================================
+   RESET & VARIABLES
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    scroll-behavior: smooth;
+    font-family: "Poppins", sans-serif;
+}
+
+:root {
+    --bg:       #080808;
+    --bg2:      #0e0e0e;
+    --text:     #f0ede8;
+    --muted:    #a09890;
+    --gold:     #c2843a;
+    --glow:     rgba(194, 132, 58, 0.30);
+    --border:   rgba(194, 132, 58, 0.18);
+}
+
+html {
+    font-size: 62.5%; /* 1rem = 10px */
+    overflow-x: hidden;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* ================================
+   HEADER
+================================ */
+.header {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    padding: 1.6rem 7%;
+    background: rgba(8, 8, 8, 0.90);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    gap: 1.5rem;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    color: var(--text);
+    font-weight: 600;
+    cursor: default;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.logo span { color: var(--gold); }
+
+/* Navbar */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.navbar a {
+    font-size: 1.3rem;
+    color: var(--muted);
+    padding: 0.6rem 1.1rem;
+    border-radius: 0.6rem;
+    transition: 0.25s;
+    font-weight: 400;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.navbar a:hover {
+    color: var(--gold);
+    background: rgba(194, 132, 58, 0.08);
+}
+
+/* Bouton header */
+.gradient-btn {
+    padding: 0.9rem 2.2rem;
+    background: transparent;
+    border: 1px solid var(--gold) !important;
+    border-radius: 4rem;
+    color: var(--gold);
+    font-size: 1.35rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s ease;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.gradient-btn:hover {
+    background: var(--gold);
+    color: #080808;
+    box-shadow: 0 0 1.5rem var(--glow);
+}
+
+/* Icône hamburger (cachée sur desktop) */
+#menu-icon {
+    font-size: 3rem;
+    color: var(--text);
+    display: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    z-index: 1001;
+    transition: 0.3s;
+}
+
+/* ================================
+   SECTIONS — BASE
+================================ */
+section {
+    min-height: 100vh;
+    padding: 10rem 7% 7rem;
+}
+
+.heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 5rem;
+    letter-spacing: 0.03em;
+    color: var(--text);
+}
+.heading span { color: var(--gold); }
+
+/* Boutons généraux */
+.btn {
+    display: inline-block;
+    padding: 1.1rem 3.2rem;
+    background: var(--gold);
+    border-radius: 4rem;
+    font-size: 1.5rem;
+    color: #080808;
+    font-weight: 600;
+    transition: 0.3s;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+}
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.8rem 2.5rem var(--glow);
+}
+.btn.btn-outline {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold) !important;
+}
+.btn.btn-outline:hover {
+    background: var(--gold);
+    color: #080808;
+}
+
+.btn-group {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* ================================
+   HOME
+================================ */
+.home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Halo ambiant derrière l'image */
+.home::after {
+    content: '';
+    position: absolute;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44vw; height: 44vw;
+    background: radial-gradient(circle, rgba(194,132,58,0.07) 0%, transparent 65%);
+    pointer-events: none;
+    border-radius: 50%;
+}
+
+.home-content {
+    max-width: 56rem;
+    animation: fadeLeft 0.9s ease both;
+}
+
+.home-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5.6rem;
+    font-weight: 700;
+    line-height: 1.22;
+    margin-bottom: 0.8rem;
+}
+.home-content h1 span { color: var(--gold); }
+
+.home-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+}
+.home-content h3 span { color: var(--gold); font-style: normal; }
+
+.divider {
+    width: 5rem; height: 2px;
+    background: var(--gold);
+    margin: 2rem 0;
+    opacity: 0.55;
+}
+
+.home-content > p {
+    font-size: 1.55rem;
+    line-height: 1.85;
+    color: var(--muted);
+    font-weight: 300;
+}
+
+/* Image home */
+.home-img {
+    flex-shrink: 0;
+    animation: fadeRight 0.9s ease both;
+}
+
+.home-img img {
+    width: 32vw;
+    max-width: 400px;
+    min-width: 220px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 3rem var(--glow), 0 0 8rem rgba(194,132,58,0.09);
+    display: block;
+    transition: 0.5s ease;
+}
+.home-img img:hover {
+    box-shadow: 0 0 2.5rem var(--gold), 0 0 6rem var(--glow), 0 0 12rem rgba(194,132,58,0.18);
+    transform: scale(1.03);
+}
+
+/* Icônes réseaux sociaux */
+.social-media {
+    display: flex;
+    gap: 1.2rem;
+    margin: 2.5rem 0 3rem;
+}
+.social-media a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem; height: 4.4rem;
+    font-size: 1.9rem;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--muted);
+    transition: 0.3s;
+}
+.social-media a:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--text);
+    transform: translateY(-4px);
+    box-shadow: 0 0.8rem 2rem var(--glow);
+}
+
+/* ================================
+   ABOUT
+================================ */
+.about {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8rem;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.about-img { flex-shrink: 0; }
+
+.about-img img {
+    width: 27vw;
+    max-width: 350px;
+    min-width: 200px;
+    border-radius: 1.4rem;
+    border: 2px solid var(--border);
+    box-shadow: 0 2rem 5rem rgba(0,0,0,0.5);
+    display: block;
+    transition: 0.4s;
+}
+.about-img img:hover {
+    border-color: var(--gold);
+    box-shadow: 0 2rem 5rem rgba(0,0,0,0.5), 0 0 3rem var(--glow);
+}
+
+.about-content { max-width: 54rem; }
+
+.about-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.8rem;
+    font-weight: 600;
+    margin-bottom: 1.8rem;
+    color: var(--text);
+}
+.about-content h2 span { color: var(--gold); }
+
+.about-content p {
+    font-size: 1.6rem;
+    line-height: 1.9;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 3rem;
+}
+
+/* ================================
+   GALERIE
+================================ */
+.gallery {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.2rem;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    aspect-ratio: 4 / 3;
+}
+
+.gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.58);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.35s;
+}
+.gallery-overlay i {
+    font-size: 3rem;
+    color: var(--gold);
+}
+.gallery-overlay p {
+    font-size: 1.4rem;
+    color: var(--text);
+    text-align: center;
+    padding: 0 1rem;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.70);
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.lightbox.active {
+    opacity: 1;
+    pointer-events: all;
+}
+.lightbox img {
+    max-width: 88vw;
+    max-height: 78vh;
+    border-radius: 1rem;
+    border: 2px solid var(--border);
+    object-fit: contain;
+    box-shadow: 0 0 6rem rgba(0,0,0,0.8);
+}
+#lightbox-caption {
+    font-size: 1.5rem;
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* Boutons lightbox */
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+    position: fixed;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border) !important;
+    color: var(--text);
+    border-radius: 50%;
+    width: 5rem; height: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 2.4rem;
+    transition: 0.3s;
+}
+.lightbox-close { top: 2.5rem; right: 2.5rem; font-size: 2.8rem; }
+.lightbox-prev  { left: 2.5rem;  top: 50%; transform: translateY(-50%); }
+.lightbox-next  { right: 2.5rem; top: 50%; transform: translateY(-50%); }
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    background: var(--gold);
+    border-color: var(--gold) !important;
+    color: #080808;
+}
+
+/* ================================
+   PRIÈRES (.services)
+================================ */
+.services {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.service-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 1.4rem;
+    padding: 3.5rem 2.8rem;
+    text-align: center;
+    transition: 0.35s;
+    position: relative;
+    overflow: hidden;
+}
+.service-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(194,132,58,0.08), transparent 65%);
+    opacity: 0;
+    transition: 0.35s;
+}
+.service-box:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+    box-shadow: 0 1.5rem 4rem rgba(0,0,0,0.4), 0 0 2.5rem var(--glow);
+}
+.service-box:hover::before { opacity: 1; }
+
+.service-info i {
+    font-size: 3.8rem;
+    color: var(--gold);
+    margin-bottom: 1.6rem;
+    display: block;
+    transition: 0.3s;
+}
+.service-box:hover .service-info i {
+    text-shadow: 0 0 1.5rem var(--gold);
+}
+
+.service-info h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+}
+
+.arabic-sep {
+    color: var(--gold);
+    font-size: 1.4rem;
+    letter-spacing: 0.3em;
+    opacity: 0.45;
+    margin: 1rem 0 1.4rem;
+}
+
+.service-info p {
+    font-size: 1.5rem;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.7;
+    margin-bottom: 0.6rem;
+}
+
+.service-info p strong {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.service-info .translation {
+    font-size: 1.35rem;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 300;
+    margin-top: 0.4rem;
+}
+
+/* ================================
+   TÉMOIGNAGES
+================================ */
+.testimonials {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+    gap: 2.5rem;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.testimonial-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 1.4rem;
+    padding: 3rem 2.8rem;
+    transition: 0.3s;
+    position: relative;
+}
+.testimonial-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 9rem;
+    color: var(--gold);
+    opacity: 0.11;
+    position: absolute;
+    top: 0; left: 2rem;
+    line-height: 1;
+    pointer-events: none;
+}
+.testimonial-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 0 2.5rem var(--glow);
+}
+
+.testimonial-text {
+    font-size: 1.55rem;
+    color: var(--muted);
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 2.2rem;
+    padding-top: 2.2rem;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.6rem;
+}
+
+.testimonial-avatar {
+    width: 4.6rem; height: 4.6rem;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #080808;
+    flex-shrink: 0;
+}
+
+.testimonial-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text);
+}
+.testimonial-relation {
+    font-size: 1.25rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+}
+
+/* ================================
+   FOOTER
+================================ */
+.footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 4.5rem 7%;
+    text-align: center;
+}
+.footer p {
+    font-size: 1.4rem;
+    color: var(--muted);
+    line-height: 2.2;
+    font-weight: 300;
+}
+.footer p span { color: var(--gold); }
+
+.footer .dua-footer {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: var(--text);
+    opacity: 0.65;
+    margin: 1rem 0;
+    display: block;
+}
+
+/* ================================
+   ANIMATIONS
+================================ */
+@keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(-28px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeRight {
+    from { opacity: 0; transform: translateX(28px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.service-box:nth-child(1) { animation: fadeUp 0.6s ease 0.1s both; }
+.service-box:nth-child(2) { animation: fadeUp 0.6s ease 0.25s both; }
+.service-box:nth-child(3) { animation: fadeUp 0.6s ease 0.4s both; }
+
+/* ================================
+   RESPONSIVE — TABLETTE (≤ 1024px)
+================================ */
+@media (max-width: 1024px) {
+
+    .home  { gap: 4rem; }
+    .about { gap: 5rem; }
+
+    .home-img img  { width: 38vw; }
+    .about-img img { width: 34vw; }
+
+    /* Prières : 2 colonnes */
+    .services-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .service-box:nth-child(3) {
+        grid-column: span 2;
+        max-width: 50%;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    /* Galerie : 2 colonnes */
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ================================
+   RESPONSIVE — MOBILE (≤ 768px)
+================================ */
+@media (max-width: 768px) {
+    html { font-size: 56%; }
+
+    /* Afficher le hamburger */
+    #menu-icon { display: block; }
+
+    /* Cacher le bouton header */
+    .gradient-btn { display: none; }
+
+    /* Navbar : panneau plein écran glissant */
+    .navbar {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(8, 8, 8, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.2rem;
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        z-index: 999;
+    }
+    .navbar.open {
+        transform: translateX(0);
+    }
+    .navbar a {
+        font-size: 2.2rem;
+        padding: 1rem 3rem;
+        letter-spacing: 0.12em;
+        background: transparent;
+    }
+    .navbar a:hover { background: transparent; }
+
+    /* Sections */
+    section { padding: 9rem 5% 5rem; }
+
+    /* Home en colonne */
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 3.5rem;
+        padding-top: 11rem;
+    }
+    .home-content { max-width: 100%; }
+    .home-content h1 { font-size: 3.8rem; }
+    .home-img img { width: 62vw; max-width: 270px; }
+
+    .divider { margin: 1.5rem auto; }
+    .social-media { justify-content: center; }
+    .btn-group  { justify-content: center; }
+
+    /* About en colonne */
+    .about {
+        flex-direction: column;
+        gap: 3.5rem;
+        text-align: center;
+    }
+    .about-img img { width: 68vw; max-width: 280px; }
+    .about-content h2 { font-size: 3.2rem; }
+
+    /* Prières : 1 colonne */
+    .services-container {
+        grid-template-columns: 1fr;
+    }
+    .service-box:nth-child(3) {
+        grid-column: span 1;
+        max-width: 100%;
+    }
+
+    /* Galerie : 2 colonnes */
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    /* Lightbox navigation */
+    .lightbox-prev { left: 1rem; }
+    .lightbox-next { right: 1rem; }
+    .lightbox-close { top: 1.5rem; right: 1.5rem; }
+
+    /* Témoignages : 1 colonne */
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Footer */
+    .footer { padding: 3.5rem 5%; }
+}
+
+
+
+.wave-btn {
+    background-color: #1dc4ff; /* Le bleu caractéristique de Wave */
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* Style commun pour les liens de paiement dans la nav */
+.nav-pay {
+    padding: 8px 15px !important;
+    border-radius: 5px;
+    margin-left: 10px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.3s;
+}
+
+/* Style spécifique Wave (Bleu) */
+.wave-link {
+    background-color: #1dc4ff;
+    color: white !important;
+}
+
+.wave-link:hover {
+    background-color: #00a8e8;
+    box-shadow: 0 0 10px #1dc4ff;
+}
+
+/* Style spécifique Orange Money (Orange) */
+.orange-link {
+    background-color: #FF6600;
+    color: white !important;
+}
+
+.orange-link:hover {
+    background-color: #e65c00;
+    box-shadow: 0 0 10px #FF6600;
+}
+
+
+.qr-modal {
+    display: none; 
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.8);
+}
+
+.qr-content {
+    background-color: #1f242d;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #1dc4ff;
+    width: 300px;
+    text-align: center;
+    border-radius: 15px;
+    position: relative;
+}
+
+.qr-image {
+    width: 200px;
+    height: 200px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+.close-qr {
+    position: absolute;
+    right: 15px; top: 10px;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.qr-content h3 { color: #fff; }
+.qr-content p { color: #ddd; font-size: 1.2rem; }
+
+
+
+
+@media (max-width: 768px) {
+    /* 1. Navbar ultra-compacte qui ne déborde pas */
+    .navbar {
+        position: absolute;
+        top: 100%; /* Reste calé sous le texte "Abdallah Cissé" */
+        left: 0;
+        width: 100%;
+        height: auto; 
+        background: #1f242d;
+        border-bottom: 2px solid #FF6600; /* La ligne orange nette */
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+        
+        /* CORRECTION : On réduit le padding au minimum pour faire remonter le bloc */
+        padding: 0.5rem 0 1rem 0; 
+        
+        display: none; 
+        opacity: 0;
+    }
+
+    /* Activation du bloc menu */
+    .navbar.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        animation: slideDown 0.3s ease forwards;
+    }
+
+    /* 2. Liens textuels plus serrés */
+    .navbar a:not(.nav-pay) {
+        display: block;
+        width: 85%;
+        font-size: 1.4rem; /* Légèrement plus petit pour gagner de la place */
+        color: #fff;
+        text-transform: uppercase;
+        font-weight: 500;
+        text-align: center;
+        padding: 0.8rem 0; /* CORRECTION : Espace réduit entre chaque ligne (était à 1.2rem) */
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        text-decoration: none;
+        
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    /* --- ANIMATIONS DE RECUEILLEMENT (THÈME MÉMORIAL) --- */
+
+/* Effet de fondu lent et respectueux pour la section */
+.contact {
+    animation: fadeInSad 2s ease-in-out;
+}
+
+/* Style des champs du formulaire avec transitions douces */
+.input-box input, 
+.input-group textarea {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transition: all 0.5s ease-in-out;
+}
+
+/* Animation douce quand l'utilisateur clique sur un champ */
+.input-box input:focus, 
+.input-group textarea:focus {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: #FF6600;
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.2);
+    outline: none;
+}
+
+/* Le bouton d'envoi avec une transition calme */
+.contact .btn {
+    position: relative;
+    z-index: 10;
+    cursor: pointer;
+    background: #FF6600;
+    color: #1f242d;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Effet au survol : diminution de l'éclat pour un aspect plus sobre */
+.contact .btn:hover {
+    background: #e05b00;
+    box-shadow: 0 0 15px rgba(255, 102, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Keyframes pour l'apparition progressive (Ambiance mémoire) */
+@keyframes fadeInSad {
+    0% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+    /* 3. Boutons de paiement plus compacts */
+    .nav-pay {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 85% !important;
+        padding: 0.9rem 2rem !important; /* CORRECTION : Moins épais (était à 1.2rem) */
+        margin-top: 0.6rem !important; /* Plus proche du reste */
+        border-radius: 6px;
+        font-size: 1.4rem;
+        text-decoration: none;
+        font-weight: 600;
+        
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    /* 4. Animations en cascade conservées */
+    .navbar.active a:nth-child(1) { animation: fadeInItem 0.25s ease 0.05s forwards; }
+    .navbar.active a:nth-child(2) { animation: fadeInItem 0.25s ease 0.1s forwards; }
+    .navbar.active a:nth-child(3) { animation: fadeInItem 0.25s ease 0.15s forwards; }
+    .navbar.active a:nth-child(4) { animation: fadeInItem 0.25s ease 0.2s forwards; }
+    .navbar.active a:nth-child(5) { animation: fadeInItem 0.25s ease 0.25s forwards; } /* Wave */
+    .navbar.active a:nth-child(6) { animation: fadeInItem 0.25s ease 0.3s forwards; } /* OM */
+
+    @keyframes slideDown {
+        0% { opacity: 0; transform: translateY(-5px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInItem {
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
+/* Adaptation pour le menu mobile */
+@media (max-width: 768px) {
+    .nav-pay {
+        margin: 10px 0;
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+/* ================================
+   RESPONSIVE — PETIT MOBILE (≤ 480px)
+================================ */
+@media (max-width: 480px) {
+    html { font-size: 50%; }
+
+    .home-content h1 { font-size: 3.4rem; }
+    .heading { font-size: 3.4rem; }
+
+    /* Galerie : 1 colonne */
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lightbox img {
+        max-width: 95vw;
+        max-height: 70vh;
+    }
+}
+
+
+
+
+.contact {
+    background-color: var(--bg-color); /* Utilisez vos variables existantes */
+    padding: 10rem 7% 5rem;
+}
+
+.contact-container form {
+    max-width: 70rem;
+    margin: 1rem auto;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.contact-container form .input-box {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.contact-container form .input-box input,
+.contact-container form textarea {
+    width: 100%;
+    padding: 1.5rem;
+    font-size: 1.6rem;
+    color: #fff;
+    background: #323946; /* Ajustez selon votre thème sombre */
+    border-radius: 0.8rem;
+    margin: 1rem 0;
+    border: none;
+}
+
+.contact-container form .input-box input {
+    width: 49%;
+}
+
+.contact-container form textarea {
+    resize: none;
+}
+
+/* Responsivité pour mobile */
+@media (max-width: 768px) {
+    .contact-container form .input-box input {
+        width: 100%;
+    }
+}

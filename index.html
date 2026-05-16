@@ -1,0 +1,436 @@
+!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hommage à Abdallah Cissé</title>
+    <link rel="stylesheet" href="index.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <a href="#home" class="logo">
+            Abdallah <span>Cissé</span>
+        </a>
+
+        <i class="bx bx-menu" id="menu-icon"></i>
+
+       <nav class="navbar">
+    <a href="#home">Accueil</a>
+    <a href="#about">À sa mémoire</a>
+    <a href="#priere">Prières</a>
+    <a href="#temoignages">Témoignages</a>
+    
+    <!-- Wave avec fonction info -->
+    <a href="#" class="nav-pay wave-link" onclick="showDonationInfo('Wave', '78 898 84 76')">
+        <i class='bx bxs-wallet'></i> Wave
+    </a>
+    
+    <!-- Orange Money avec fonction info -->
+    <a href="#" class="nav-pay orange-link" onclick="showDonationInfo('Orange Money', '78 898 84 76')">
+        <i class='bx bxs-phone-call'></i> Orange Money
+    </a>
+</nav>
+        <button class="gradient-btn" onclick="document.getElementById('temoignages').scrollIntoView({behavior:'smooth'})">
+            Laisser un message
+        </button>
+    </header>
+
+    <!-- ===== HOME ===== -->
+    <section class="home" id="home">
+        <div class="home-content">
+            <h1>À la mémoire d'<span>Abdallah</span></h1>
+            <h3>Un ami <span>inoubliable</span></h3>
+
+            <div class="divider"></div>
+
+            <p>
+                Ce site est un hommage à la vie d'Abdallah Cissé. À travers ces pages, 
+                nous partageons nos souvenirs et les moments qui ont marqué nos vies 
+                à ses côtés. Il restera à jamais dans nos cœurs.
+            </p>
+
+            <div class="social-media">
+                <a href="#" aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
+                <a href="#" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+                <a href="https://wa.me/22178898476" target="_blank" aria-label="WhatsApp"><i class='bx bxl-whatsapp'></i></a>
+            </div>
+
+            <div class="btn-group">
+                <a href="#priere" class="btn">Prières</a>
+                <a href="#about" class="btn btn-outline">À sa mémoire</a>
+            </div>
+        </div>
+
+        <div class="home-img">
+            <img src="WhatsApp Image 2026-05-09 at 23.15.30.jpeg" ">
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+        <div class="about-img">
+            <img src="abdalah1.jpeg"">
+        </div>
+
+        <div class="about-content">
+            <h2>Une âme <span>lumineuse</span></h2>
+            <p>
+                Abdallah était une âme généreuse et lumineuse. En ce lieu, nous prenons un moment 
+                pour lui dédier nos pensées et nos prières. Que sa bonté continue de nous inspirer 
+                chaque jour et que son souvenir soit une source de paix pour nous tous.
+                 Son sourire, sa gentillesse et sa bienveillance envers chacun resteront gravés 
+                dans notre mémoire. Il nous a appris que la vie se mesure non en années, 
+                mais en actes d'amour et de générosité.
+            </p>
+           
+            <a href="#temoignages" class="btn">Lire les témoignages</a>
+        </div>
+    </section>
+
+
+
+    
+
+
+<section class="gallery" id="galerie">
+    <h2 class="heading">Galerie (<span>Souvenirs</span>)</h2>
+ 
+    <div class="gallery-grid">
+ 
+        <!-- Image 1 — remplacez le src par votre image -->
+        <div class="gallery-item">
+            <img src="abdalah3.jpeg" ">
+            <div class="gallery-overlay">
+                <i class='bx bx-zoom-in'></i>
+                <p>Un beau moment</p>
+            </div>
+        </div>
+ 
+ 
+        <!-- Image 3 -->
+        <div class="gallery-item">
+            <img src="WhatsApp Image 2026-05-16 at 16.19.02.jpeg" alt="Souvenir d'Abdallah">
+            <div class="gallery-overlay">
+                <i class='bx bx-zoom-in'></i>
+                <p>Entre amis</p>
+            </div>
+        </div>
+ 
+        <!-- Image 4 -->
+        <div class="gallery-item">
+            <img src="souvclas.jpeg" alt="Souvenir d'Abdallah">
+            <div class="gallery-overlay">
+                <i class='bx bx-zoom-in'></i>
+                <p>Un souvenir précieux</p>
+            </div>
+        </div>
+ 
+        <!-- Image 5 -->
+        <div class="gallery-item">
+            <img src="souv3.jpeg" alt="Souvenir d'Abdallah">
+            <div class="gallery-overlay">
+                <i class='bx bx-zoom-in'></i>
+                <p>Toujours souriant</p>
+            </div>
+        </div>
+ 
+        <!-- Image 6 -->
+        <div class="gallery-item">
+            <img src="souv2.jpeg" alt="Souvenir d'Abdallah">
+            <div class="gallery-overlay">
+                <i class='bx bx-zoom-in'></i>
+                <p>Dans nos mémoires</p>
+            </div>
+        </div>
+ 
+        <!-- Ajoutez autant d'images que vous voulez en copiant un bloc gallery-item -->
+ 
+    </div>
+ 
+    <!-- LIGHTBOX : s'ouvre quand on clique sur une image -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close"><i class='bx bx-x'></i></button>
+        <button class="lightbox-prev" id="lightbox-prev"><i class='bx bx-chevron-left'></i></button>
+        <img src="" alt="Photo agrandie" id="lightbox-img">
+        <p id="lightbox-caption"></p>
+        <button class="lightbox-next" id="lightbox-next"><i class='bx bx-chevron-right'></i></button>
+    </div>
+</section>
+ 
+ 
+<!-- ===== TÉMOIGNAGES ===== -->
+<section class="testimonials" id="temoignages">
+    <h2 class="heading">Témoignages (<span>Paroles d'amis</span>)</h2>
+ 
+    <div class="testimonials-grid">
+ 
+        <!-- Témoignage 1 — modifiez le texte, le nom et la relation -->
+        <div class="testimonial-card">
+            <p class="testimonial-text">
+                Abdallah était toujours là quand on avait besoin de lui. 
+                Son rire communicatif et son cœur grand comme le monde 
+                nous manqueront profondément. Que son âme repose en paix.
+            </p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar"></div>
+                <div>
+                    <div class="testimonial-name">Camarade de classe</div>
+                    <div class="testimonial-relation">Camarade de classe</div>
+                </div>
+            </div>
+        </div>
+ 
+        <!-- Témoignage 2 -->
+        <div class="testimonial-card">
+            <p class="testimonial-text">
+                Je me souviens de chaque moment passé ensemble. 
+                Tu étais bien plus qu'un ami, tu étais un frère. 
+                Innā lillāhi wa innā ilayhi rājiʿūn.
+            </p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar"></div>
+                <div>
+                    <div class="testimonial-name">Camarade de classe</div>
+                    <div class="testimonial-relation">Camarade de classe</div>
+                </div>
+            </div>
+        </div>
+ 
+        <!-- Témoignage 3 -->
+        <div class="testimonial-card">
+            <p class="testimonial-text">
+                Abdallah avait ce rare don de rendre tout le monde 
+                à l'aise autour de lui. Sa générosité était sans limite. 
+                Qu'Allah lui accorde Sa miséricorde.
+            </p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">M</div>
+                <div>
+                    <div class="testimonial-name">Camarade de classe</div>
+                    <div class="testimonial-relation">Camarade de classe</div>
+                </div>
+            </div>
+        </div>
+ 
+        <!-- Copiez un bloc testimonial-card pour ajouter un nouveau témoignage -->
+ 
+    </div>
+</section>
+
+
+
+
+
+
+
+
+    
+
+    <!-- ===== PRIÈRES ===== -->
+    <section class="services" id="priere">
+        <h2 class="heading">Invocations (<span>Douas</span>)</h2>
+
+        <div class="services-container">
+
+            <div class="service-box">
+                <div class="service-info">
+                    <i class='bx bx-star'></i>
+                    <h4>Istighfar</h4>
+                    <div class="arabic-sep">✦ ✦ ✦</div>
+                    <p><strong>Allahoumma ghfir lahou warhamhou</strong></p>
+                    <p class="translation">"Ô Allah, pardonne-lui et accorde-lui Ta miséricorde."</p>
+                </div>
+            </div>
+
+            <div class="service-box">
+                <div class="service-info">
+                    <i class='bx bx-moon'></i>
+                    <h4>Doua pour le repos</h4>
+                    <div class="arabic-sep">✦ ✦ ✦</div>
+                    <p><strong>Allahoumma thabbit-hou 'inda-l-mas'alah</strong></p>
+                    <p class="translation">"Ô Allah, affermis-le lors du questionnement."</p>
+                </div>
+            </div>
+
+            <div class="service-box">
+                <div class="service-info">
+                    <i class='bx bxs-crown'></i>
+                    <h4>Le Paradis</h4>
+                    <div class="arabic-sep">✦ ✦ ✦</div>
+                    <p><strong>Allahoumma dkhilhou-l-jannah</strong></p>
+                    <p class="translation">"Ô Allah, fais-le entrer au Paradis sans jugement."</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== TÉMOIGNAGES ===== -->
+    <section class="testimonials" id="temoignages">
+        <h2 class="heading">Témoignages (<span>Souvenirs</span>)</h2>
+
+        <div class="testimonials-grid">
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    Abdallah était toujours là quand on avait besoin de lui. 
+                    Son rire communicatif et son cœur grand comme le monde 
+                    nous manqueront profondément. Que son âme repose en paix.
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">A</div>
+                    <div>
+                        <div class="testimonial-name">Amadou D.</div>
+                        <div class="testimonial-relation">Ami d'enfance</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    Je me souviens de chaque moment passé ensemble. 
+                    Tu étais bien plus qu'un ami, tu étais un frère. 
+                    Innā lillāhi wa innā ilayhi rājiʿūn.
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">F</div>
+                    <div>
+                        <div class="testimonial-name">Camarade de classe</div>
+                        <div class="testimonial-relation">Amie proche</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    Abdallah avait ce rare don de rendre tout le monde 
+                    à l'aise autour de lui. Sa générosité était sans limite. 
+                    Qu'Allah lui accorde Sa miséricorde.
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">M</div>
+                    <div>
+                        <div class="testimonial-name">Camarade de classe</div>
+                        <div class="testimonial-relation">Camarade de classe</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ===== FORMULAIRE DE TÉMOIGNAGE ===== -->
+<section class="contact" id="laisser-message">
+    <h2 class="heading">Laisser un <span>Message</span></h2>
+    
+    <div class="contact-container">
+        <form id="memory-form">
+            <div class="input-group">
+                <div class="input-box">
+                    <input type="text" id="name" placeholder="Votre Nom complet" required>
+                    <input type="text" id="relation" placeholder="Votre lien avec Abdallah (Ami, Cousin...)" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <textarea id="message" cols="30" rows="10" placeholder="Votre message ou souvenir..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn">Envoyer le message</button>
+        </form>
+    </div>
+</section>
+
+<script>
+document.getElementById('memory-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    let name = document.getElementById('name').value;
+    let relation = document.getElementById('relation').value;
+    let message = document.getElementById('message').value;
+    
+    // Remplacez par votre numéro WhatsApp (indicatif pays + numéro)
+    let phone = "221788988476"; 
+    
+    let url = `https://wa.me/${phone}?text=` 
+        + `*Hommage à Abdallah*%0a`
+        + `*De:* ${name} (${relation})%0a`
+        + `*Message:* ${message}`;
+    
+    window.open(url, '_blank').focus();
+});
+</script>
+
+<script>
+function showDonationInfo(plateforme, numero) {
+    const message = `Sadaqa Jariya pour Abdallah Cissé.\n\n` +
+                    `Ces dons serviront exclusivement à organiser des prières annuelles (Khatmoul Quran, repas) en sa mémoire.\n\n` +
+                    `Plateforme : ${plateforme}\n` +
+                    `Numéro : ${numero}`;
+    alert(message);
+}
+
+</script>
+
+
+<section class="action-graces" style="text-align: center; padding: 5rem 7%; background: #1f242d;">
+    <h3 style="font-size: 2.5rem; color: #fff; margin-bottom: 1rem;">Une Prière <span>Perpétuelle</span></h3>
+    
+    <!-- Ajout de la date clé -->
+    <h4 style="color: #1dc4ff; font-size: 1.8rem; margin-bottom: 2rem; font-style: italic;">
+        Rendez-vous annuel : Le 2ème jour de la Tabaski
+    </h4>
+
+    <p style="font-size: 1.6rem; color: #ddd; max-width: 800px; margin: 0 auto 3rem; line-height: 1.6;">
+        Chaque année, à l'occasion du <strong>deuxième jour de la Tabaski</strong>, nous nous réunirons pour honorer la mémoire d'Abdallah par des lectures du Coran et des prières collectives. 
+        Vos contributions permettent de perpétuer cette tradition et d'assurer l'organisation de ces moments de recueillement sacré.
+    </p>
+
+    <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; width: 85%; margin: 1rem auto 0 auto;">
+    
+    <a href="https://pay.wave.com/pay/788988476" class="nav-pay wave-link" target="_blank" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+        <i class='bx bxs-wallet'></i> Wave
+    </a>
+
+    <a href="#" class="nav-pay orange-link" onclick="showDonationInfo('Orange Money', '78 898 84 76')" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+          <i class='bx bxs-phone-call'></i> Orange Money
+    </a>
+
+</div>
+</section>
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>
+            Ce site a été créé avec amour et respect à la mémoire d'<span>Abdallah Cissé</span>.
+        </p>
+        <p class="dua-footer">
+            "Ô Allah, élève son rang parmi les bien-guidés."
+        </p>
+        <p style="margin-top: 2rem; font-size: 1.3rem;">
+            &copy; 2026 — Hommage à Abdallah Cissé
+        </p>
+
+
+    </footer>
+
+<script>
+document.getElementById('memory-form').addEventListener('submit', function(e) {
+    e.preventDefault(); // Empêche le rechargement brut de la page
+
+    const nom = document.getElementById('name').value;
+
+    // Pop-up d'hommage sobre
+    alert(`Merci ${nom}.\nVotre précieux souvenir a été partagé avec respect à la mémoire d'Abdallah.`);
+
+    // Vide proprement les champs avec un léger effet de reset
+    this.reset();
+});
+</script>
+
+<script src="index.js"></script>
+</body>
+</html>
